@@ -53,13 +53,13 @@ for(const theme of ["midnight", "paper"]){
   });
 }
 
-test("the theme button shows a sun in Midnight and a moon in Paper", async ({ page }) => {
+test("the theme button shows a moon in Paper (the default) and a sun in Midnight", async ({ page }) => {
   await openApp(page);
-  await expect(page.locator("#themeBtn .sun")).toBeVisible();
-  await expect(page.locator("#themeBtn .moon")).toBeHidden();
-  await page.click("#themeBtn");
   await expect(page.locator("#themeBtn .moon")).toBeVisible();
   await expect(page.locator("#themeBtn .sun")).toBeHidden();
+  await page.click("#themeBtn");
+  await expect(page.locator("#themeBtn .sun")).toBeVisible();
+  await expect(page.locator("#themeBtn .moon")).toBeHidden();
 });
 
 test("a search with no matches says so and can be cleared", async ({ page }) => {

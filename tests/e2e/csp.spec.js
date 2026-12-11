@@ -89,9 +89,10 @@ test.describe("the CSP forbids inline script, and says so accurately", () => {
       await openApp(page);
       await page.locator("#results .tile").first().locator(".acts .btn").first().click();
       expect(await page.evaluate(() => zoneCount("main"))).toBe(1);
+      // Paper is the default theme, so the button switches to Midnight.
       await page.locator("#themeBtn").click();
       expect(await page.evaluate(() =>
-        document.documentElement.classList.contains("paper"))).toBe(true);
+        document.documentElement.classList.contains("paper"))).toBe(false);
       await page.locator("#results .frame").first().click();
       await expect(page.locator("#modal.open")).toBeVisible();
       await page.locator("#modalBox .btn", { hasText: "Close" }).click();
