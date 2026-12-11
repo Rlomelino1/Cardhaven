@@ -110,3 +110,40 @@ test("a reload keeps the scroll position on the collection", async ({ page }) =>
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
 });
+
+// The card close-up has its own history entry: Back closes it and stays on the page,
+// and closing it any other way doesn't leave an extra Back step behind.
+test("Back closes the card close-up and stays on the deckbuilder", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Start a deck" }).click();
+  await expect(page).toHaveURL(/#deckbuilder$/);
+  const tile = page.locator("#results .tile [data-a=openCard]").first();
+  await tile.click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await expect(page).toHaveURL(/#deckbuilder$/);
+  await expect(page.locator(".layout")).toBeVisible();
+  // Closing with the button removes the entry, so the next Back still goes home.
+  await tile.click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.locator("#modalBox .btn", { hasText: "Close" }).click();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await expect(page).toHaveURL(/#deckbuilder$/);
+  await page.goBack();
+  await expect(page.locator("#home")).toBeVisible();
+});
+
+test("closing the card close-up with Escape leaves no extra Back step", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Track my collection" }).click();
+  await expect(page).toHaveURL(/#collection$/);
+  await page.locator("#colResults [data-a=openCard], .colshelf [data-a=openCard]").first().click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#home")).toBeVisible();
+});

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-SDTTRqPI8dpLsaCY5m2SkjcttnSEAN1R7UmXwkk01Rw=' 'sha256-TCb/e90fxE7k5m8NdPr2zkGGR8ukrbzOvVzSiS0RkRw=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-LOINwo+Al2JUOe2pect87RWll6zGPQ0GZKUECPlHCuI=' 'sha256-TCb/e90fxE7k5m8NdPr2zkGGR8ukrbzOvVzSiS0RkRw=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <link rel="preconnect" href="https://cmsassets.rgpub.io">
 <link rel="preconnect" href="https://images.scrydex.com">
 <title>Card Haven — Deck Builder &amp; Collection</title>
@@ -4844,6 +4844,25 @@ for(const id of DIALOG_IDS){
       el?.focus({preventScroll: true});
     }
   }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
+}
+// The card close-up gets its own history entry (same address), so the browser's Back
+// button closes it and leaves you on the page you were on. Closing it any other way
+// (Close, Escape, the backdrop) takes that entry back off.
+{
+  const modal = document.getElementById("modal");
+  let open = false, entry = "";
+  // A reload keeps history.state; start without a pretend close-up entry.
+  if(history.state?.cardModal) history.replaceState(null, "", location.href);
+  new MutationObserver(() => {
+    const now = modal.classList.contains("open");
+    if(now === open) return;
+    open = now;
+    if(now){ history.pushState({ cardModal: 1 }, "", location.href); entry = location.href; }
+    else if(history.state?.cardModal && location.href === entry) history.back();
+  }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("popstate", () => {
+    if(open && !history.state?.cardModal) closeModal();
+  });
 }
 document.addEventListener("keydown", e => {
   if(e.key !== "Tab") return;
