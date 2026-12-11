@@ -52,14 +52,37 @@ li{margin:4px 0}
   border-radius:4px; padding:12px 16px}
 .short p{margin:0}
 footer{margin-top:40px; font-size:12px; color:var(--mute)}
+
+/* Binder look, shared with the app */
+:root{--tab-on:#1B2560}
+:root.paper{--tab-on:#E9EDFF}
+.sh{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin:-22px -18px 28px;
+  padding:10px 18px; min-height:66px; border-bottom:1px solid var(--edge); background:var(--ink)}
+.sh .brand{display:flex; align-items:center; gap:10px; margin-right:8px; color:var(--text);
+  font:700 20px/1 Rubik,ui-sans-serif,system-ui,sans-serif; letter-spacing:-.02em; text-decoration:none}
+.sh .logo{width:30px; height:30px; border-radius:8px; background:#1F3FD1; display:grid; place-items:center; flex:none}
+.sh .logo::before{content:""; width:11px; height:15px; border:2.5px solid #fff; border-radius:3px}
+.sh nav{display:flex; gap:2px; flex-wrap:wrap}
+.sh nav a{display:flex; align-items:center; min-height:44px; padding:0 14px; border-radius:12px;
+  color:var(--mute); font-weight:500; text-decoration:none}
+.sh nav a:hover{color:var(--text)}
+.sh nav a[aria-current]{background:var(--tab-on); color:var(--brass); font-weight:600}
+h1{letter-spacing:-.02em}
+.eyebrow{font-family:inherit; font-size:13px; letter-spacing:0; text-transform:none; color:var(--mute)}
+.short{border:0; border-radius:16px; padding:14px 18px}
+.go{border-radius:12px; min-height:44px; padding:12px 18px}
+.cards li{border:0; border-radius:14px; padding:10px}
+.cards img{border-radius:7px}
+.cards .no{font-family:inherit; font-size:12px}
+@media (max-width:640px){ .sh{margin:-22px -18px 20px} .sh nav a{padding:0 10px} }
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <a class="wordmark" href="/">Card Haven</a>
-    <a href="/">Back to the deck builder</a>
-  </div>
+  <header class="sh">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Card Haven</a>
+    <nav aria-label="Site"><a href="/#deckbuilder">Deckbuilder</a><a href="/#collection">Collection</a><a href="/sets/">Set lists</a></nav>
+  </header>
 
   <h1>Privacy</h1>
   <p class="eyebrow">Last updated November 7, 2026</p>
