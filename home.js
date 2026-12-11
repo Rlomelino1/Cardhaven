@@ -33,6 +33,9 @@
     pages.forEach(p => { p.innerHTML = cells; });
     const r = el.querySelector("input[type=range]");
     const set = () => el.style.setProperty("--pos", r.value + "%");
+    let touched = false;  // the hint stops as soon as the visitor takes the handle
+    r.addEventListener("pointerdown", () => { touched = true; });
+    r.addEventListener("keydown", () => { touched = true; });
     r.addEventListener("input", set); set();
     if(RM) return;
     whenVisible(el, () => {
@@ -43,6 +46,7 @@
           const [a, va] = key[i - 1], [b, vb] = key[i], k = (dt - a) / (b - a);
           v = va + (vb - va) * (k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2); break;
         }
+        if(touched) return;
         r.value = v; set();
         if(dt < 950) requestAnimationFrame(step);
       };
@@ -59,7 +63,9 @@
       x.save(); x.translate(cx, cy); x.rotate(r);
       const gr = x.createLinearGradient(-60, -84, 60, 84);
       gr.addColorStop(0, g[0]); gr.addColorStop(1, g[1]); x.fillStyle = gr;
-      x.beginPath(); x.roundRect(-60, -84, 120, 168, 10); x.fill(); x.restore();
+      x.beginPath();
+      if(x.roundRect) x.roundRect(-60, -84, 120, 168, 10); else x.rect(-60, -84, 120, 168);
+      x.fill(); x.restore();
     };
     card(115, 160, -.22, ["#777", "#222"]); card(185, 150, .18, ["#555", "#000"]);
     x.fillStyle = "#fff"; x.beginPath();
@@ -114,11 +120,18 @@
     build(); frame();
     new ResizeObserver(() => { build(); frame(); }).observe(c);
     if(RM) return;
-    const go = m => { mode = m; t0 = performance.now(); requestAnimationFrame(frame); };
-    c.addEventListener("pointerenter", () => go(1));
-    c.addEventListener("pointerleave", () => go(2));
-    host.addEventListener("focusin", () => go(1));
-    host.addEventListener("focusout", () => go(2));
+    // Burst while the pointer is over the canvas or focus is inside the box; settle when
+    // neither is, so moving focus between the box's buttons doesn't replay it.
+    let hover = false, focus = false, open = false;
+    const update = () => {
+      const want = hover || focus;
+      if(want === open) return;
+      open = want; mode = want ? 1 : 2; t0 = performance.now(); requestAnimationFrame(frame);
+    };
+    c.addEventListener("pointerenter", () => { hover = true; update(); });
+    c.addEventListener("pointerleave", () => { hover = false; update(); });
+    host.addEventListener("focusin", () => { focus = true; update(); });
+    host.addEventListener("focusout", e => { focus = host.contains(e.relatedTarget); update(); });
   }
 
   let started = false;

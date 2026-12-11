@@ -93,3 +93,20 @@ test.describe("with reduced motion", () => {
     await ctx.close();
   });
 });
+
+test("the Set lists link stays a plain link, not a toggle", async ({ page }) => {
+  await page.goto("/#collection");
+  await ready(page);
+  await page.getByRole("button", { name: "Deckbuilder" }).click();
+  await expect(page.locator('a.vtab[href="/sets/"]')).not.toHaveAttribute("aria-pressed", /.*/);
+});
+
+test("a reload keeps the scroll position on the collection", async ({ page }) => {
+  await page.goto("/#collection");
+  await ready(page);
+  await page.evaluate(() => scrollTo(0, 900));
+  await page.reload();
+  await ready(page);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+});

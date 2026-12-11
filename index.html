@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-efx1+fNVvWrda8OzWahikg1CFXECDqHMgmuJbQ1rC8U=' 'sha256-TCb/e90fxE7k5m8NdPr2zkGGR8ukrbzOvVzSiS0RkRw=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-SDTTRqPI8dpLsaCY5m2SkjcttnSEAN1R7UmXwkk01Rw=' 'sha256-TCb/e90fxE7k5m8NdPr2zkGGR8ukrbzOvVzSiS0RkRw=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <link rel="preconnect" href="https://cmsassets.rgpub.io">
 <link rel="preconnect" href="https://images.scrydex.com">
 <title>Card Haven — Deck Builder &amp; Collection</title>
@@ -1011,6 +1011,9 @@ header{position:sticky; top:0; margin:0 calc(-1 * max(16px,2.5vw)); padding:10px
   background:var(--ink); font-size:10px}
 .savestate{flex:1 1 100%; font-size:13px; margin-top:-4px}
 .deckmenu{left:auto; right:0}
+/* The panel scrolls on a laptop, so the menu scrolls inside itself rather than running
+   past the panel's bottom edge. */
+@media (min-width:941px){ .deckpanel .deckmenu{max-height:calc(100vh - 190px); overflow-y:auto} }
 .legendbox{background:var(--ink); border:0; border-radius:16px; padding:12px}
 .lthumb{border-radius:8px; border:0; width:50px; height:70px}
 .lname{font-family:var(--dfont); font-weight:600}
@@ -2922,7 +2925,7 @@ function renderGameMenu(){
        : "Decks and collection stay per game."}</p>`;
 }
 
-window.switchGame = async id => {
+window.switchGame = async (id, onSwitch) => {
   if(GAME_SWITCHING || id === ACTIVE_GAME || !GAMES[id]) return;
   toggleGameMenu(false);
   if(!await resolveDirty(
@@ -2930,6 +2933,7 @@ window.switchGame = async id => {
       "Switch anyway")) return;
   GAME_SWITCHING = true;
   ACTIVE_GAME = id;
+  onSwitch?.();
   try{ localStorage.setItem(LS_GAME, id); }catch{}
   adoptGame();
   POOL_READY = false;
@@ -3452,8 +3456,9 @@ function applyHash(){
   document.body.classList.toggle("view-collection", v === "collection");
   document.body.classList.toggle("view-home", v === "home");
   if(v === "home"){ renderHome(); window.homeInit?.(); }
-  if(was && was !== v) scrollTo(0, 0);
-  document.querySelectorAll(".vtab").forEach(b => {
+  // Only a change of view scrolls up; the boot call leaves the browser's restored scroll.
+  if(was !== v && document.documentElement.classList.contains("booted")) scrollTo(0, 0);
+  document.querySelectorAll(".vtab[data-goview]").forEach(b => {
     b.classList.toggle("on", b.dataset.goview === v);
     b.setAttribute("aria-pressed", String(b.dataset.goview === v));
   });
@@ -4072,6 +4077,7 @@ function render(){
       : `<ul class="dlist">` + zlist.map(c => deckRow(c)).join("") + lostRows + `</ul>`;
 
   renderSetBar();
+  if(VIEW === "home") renderHome();
   if(MENU_OPEN) renderDeckMenu();
   if(GAME_MENU_OPEN) renderGameMenu();
   renderSaveState();
@@ -4576,7 +4582,9 @@ const ACTIONS = {
   shareDeck:     () => shareDeck(),
   wipe:          () => wipe(),
   closeModal:    () => closeModal(),
-  homeGame:      (id, view) => { goView(view); if(id !== ACTIVE_GAME) switchGame(id); },
+  // Go to the game's view once the switch is confirmed (an unsaved deck may ask first),
+  // so cancelling leaves the visitor on the home page.
+  homeGame:      (id, view) => id === ACTIVE_GAME ? goView(view) : switchGame(id, () => goView(view)),
   homeSignup:    () => window.openAuthModal("signup"),
   openFilters:   () => document.getElementById("filterModal").classList.add("open"),
   closeFilters:  () => closeFilters(),
