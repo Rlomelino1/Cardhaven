@@ -27,7 +27,10 @@ export async function openApp(page, { hash = "", query = "" } = {}) {
       },
     });
   });
-  await page.goto("/" + query + hash);
+  // The bare address is the home page; tests open the deckbuilder unless told otherwise.
+  // A second open in the same test must boot the app again, not just change the hash.
+  if(page.url() !== "about:blank") await page.goto("about:blank");
+  await page.goto("/" + query + (hash || (query ? "" : "#deckbuilder")));
   await page.waitForFunction(() => typeof POOL_READY !== "undefined" && POOL_READY, null, {
     timeout: 15_000,
   });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-dgXeq7xKj5wMKqBfBCfflhzfTJc17Q345TJj50Ub/4o=' 'sha256-YYnhaQ1K+/WvuIwCj4R1xstbTLihWynHDbnBXEBxVLk=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T6LIM/7y20wVvgOn6oXeNSuIb0yEY+ZK8TFnr0l+YCg=' 'sha256-Yp2utl2lrnGpm7WTKd0NJwDEUWRmiLlYTBTCcW59uPw=' 'sha256-efx1+fNVvWrda8OzWahikg1CFXECDqHMgmuJbQ1rC8U=' 'sha256-TCb/e90fxE7k5m8NdPr2zkGGR8ukrbzOvVzSiS0RkRw=' 'self'; style-src 'unsafe-inline'; connect-src https://ep-flat-tooth-ay7zxkh2.neonauth.c-5.us-east-2.aws.neon.tech https://ep-flat-tooth-ay7zxkh2.apirest.c-5.us-east-2.aws.neon.tech https://rlomelino.goatcounter.com 'self'; img-src 'self' https://cmsassets.rgpub.io https://images.pokemontcg.io https://images.scrydex.com https://raw.githubusercontent.com data:; manifest-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <link rel="preconnect" href="https://cmsassets.rgpub.io">
 <link rel="preconnect" href="https://images.scrydex.com">
 <title>Card Haven — Deck Builder &amp; Collection</title>
@@ -35,6 +35,7 @@ try{ if(localStorage.getItem("rb.theme")!=="midnight")
   document.documentElement.classList.add("paper"); }catch(e){
   document.documentElement.classList.add("paper"); }
 </script>
+<script src="/home.js" defer></script>
 <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
@@ -1158,6 +1159,79 @@ footer{margin-top:24px}
   .box .flipscene{box-shadow:0 0 0 10px var(--binder); margin:10px auto}
   .checks li b{font-size:18px}
 }
+
+/* ===== Home page (the bare address) ===== */
+.home{display:none}
+body.view-home .home{display:block}
+body.view-home .setbar,body.view-home .layout,body.view-home .collectonly,
+body.view-home #collectionView,body.view-home .deckbar{display:none !important}
+body.view-home{padding-bottom:0 !important}
+.brandlink{display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; border-radius:10px}
+.hero{background:#1F3FD1; color:#fff; margin:0 calc(-1 * max(16px,2.5vw))}
+.hw{max-width:1240px; margin:0 auto; padding:clamp(36px,5vw,72px) max(16px,4vw);
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(24px,4vw,64px); align-items:center}
+.htitle{font-family:var(--dfont); font-size:clamp(38px,5vw,60px); font-weight:700; line-height:1.05;
+  letter-spacing:-.02em; color:#fff; margin:0; display:block; text-wrap:balance}
+.hlede{font-size:18px; max-width:36ch; color:#DFE5FF; margin:18px 0 28px; line-height:1.5}
+.hctas{display:flex; flex-wrap:wrap; gap:10px}
+.btn.hpri{background:#FFCC2E; border-color:#FFCC2E; color:#16151D}
+.btn.hsec2{background:#fff; border-color:#fff; color:#16151D}
+@media (hover:hover){ .btn.hpri:hover,.btn.hsec2:hover{color:#16151D; filter:brightness(1.05)} }
+.hgames{display:flex; gap:18px; margin:26px 0 0; color:#C9D2FF; font-size:14px; flex-wrap:wrap}
+.hgames b{color:#fff}
+.bpg{background:#E9ECF9; border-radius:18px; padding:clamp(10px,1.6vw,18px); box-shadow:0 30px 60px -30px rgba(0,0,20,.6)}
+.ba{position:relative; overflow:hidden; --pos:50%; touch-action:pan-y; border-radius:12px; aspect-ratio:1.04}
+.ba .after{position:absolute; inset:0; clip-path:inset(0 0 0 var(--pos))}
+.ba .before{position:absolute; inset:0}
+.ba input[type=range]{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:3}
+.ba .handle{position:absolute; top:0; bottom:0; left:var(--pos); width:3px; margin-left:-1.5px; background:#fff;
+  z-index:2; pointer-events:none; box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ba .handle::after{content:""; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px;
+  border-radius:50%; background:#fff no-repeat center/22px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E");
+  box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba input:focus-visible ~ .handle::after{outline:3px solid #FFCC2E; outline-offset:2px}
+.pk9{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(6px,1vw,12px);
+  padding:clamp(6px,1vw,12px); background:#D9DEF3}
+.pk9 span{border-radius:8px; overflow:hidden; min-height:0}
+.pk9 img{width:100%; height:100%; object-fit:cover; display:block}
+.before .pk9 span{border:2px dashed #9AA3C9}
+.before .pk9 img{filter:grayscale(1) contrast(.7) brightness(1.2); opacity:.38}
+.btag{position:absolute; top:12px; z-index:2; padding:6px 12px; border-radius:99px; font-size:13px;
+  font-weight:600; pointer-events:none}
+.btag.l{left:12px; background:#fff; color:#16151D}
+.btag.r{right:12px; background:#FFCC2E; color:#16151D}
+.bcap{display:flex; justify-content:space-between; color:#4A5280; font-size:13px; margin:0; padding:10px 4px 0}
+.hsec{max-width:1240px; margin:0 auto; padding:clamp(40px,6vw,80px) 0 0}
+.hsec.hlast{padding-bottom:clamp(40px,6vw,80px)}
+.hh{font-family:var(--dfont); font-size:clamp(28px,3.4vw,40px); font-weight:700; letter-spacing:-.02em;
+  color:var(--text); text-transform:none; display:block; margin:0; line-height:1.1}
+.acc{display:flex; gap:10px; height:clamp(320px,36vw,420px); margin-top:24px}
+.acc button{position:relative; flex:1; min-width:0; border-radius:18px; overflow:hidden; border:0; padding:0;
+  color:#fff; background:#16205A; cursor:pointer; text-align:left;
+  transition:flex-grow 280ms cubic-bezier(.2,.8,.2,1)}
+.acc button:hover,.acc button:focus-visible{flex-grow:3.2}
+.acc:not(:hover):not(:focus-within) button:first-child{flex-grow:3.2}
+.acc img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%}
+.acc .lab{position:absolute; left:0; right:0; bottom:0; padding:22px;
+  background:linear-gradient(transparent,rgba(5,8,30,.86)); display:flex; flex-direction:column}
+.acc .lab b{font:700 26px/1.1 var(--dfont)}
+.acc .lab span{font-size:14px; color:#DFE5FF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cta{background:#1F3FD1; color:#fff; border-radius:24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center; gap:24px; padding:clamp(24px,4vw,56px); overflow:hidden}
+.cta .hh{color:#fff}
+.cta p{color:#DFE5FF; max-width:40ch; font-size:16px; line-height:1.55; margin:14px 0 22px}
+.cta canvas{width:100%; height:clamp(220px,26vw,320px); color:#FFCC2E; display:block}
+.ctain{display:none}
+body:has(.acct .me) .ctain{display:inline-flex}
+body:has(.acct .me) .ctaout{display:none}
+@media (prefers-reduced-motion:reduce){ .acc button{transition:none} }
+@media (max-width:760px){
+  .hw,.cta{grid-template-columns:minmax(0,1fr)}
+  .acc{flex-direction:column; height:480px}
+  .htitle{font-size:36px}
+}
+@media (max-width:640px){ .hero{margin:0 -10px} }
 </style>
 <script type="application/ld+json">
 {
@@ -1176,7 +1250,7 @@ footer{margin-top:24px}
  
 <header>
   <h1 class="brand">
-    <span class="logo" aria-hidden="true"></span><span class="wordmark">Card Haven</span><span class="brandsub" id="ctxLabel">Deckbuilder</span>
+    <a class="brandlink" href="/" id="brandLink"><span class="logo" aria-hidden="true"></span><span class="wordmark">Card Haven</span></a><span class="brandsub" id="ctxLabel">Deckbuilder</span>
   </h1>
   <div class="gamewrap">
     <button class="gamebtn" id="gameBtn" aria-haspopup="true" aria-expanded="false">
@@ -1199,6 +1273,55 @@ footer{margin-top:24px}
       <span class="pitch">Decks on every device</span></div>
   </div>
 </header>
+
+<section class="home" id="home" aria-labelledby="homeTitle">
+  <div class="hero"><div class="hw">
+    <div>
+      <h2 class="htitle" id="homeTitle">Build decks and fill your binder</h2>
+      <p class="hlede">Deck builder and collection tracker for Riftbound, Pokémon and My Little Pony.</p>
+      <div class="hctas">
+        <button class="btn hpri" data-a="goView" data-a1="deck">Start a deck</button>
+        <button class="btn hsec2" data-a="goView" data-a1="collection">Track my collection</button>
+      </div>
+      <p class="hgames" id="homeGames"></p>
+    </div>
+    <div class="bpg">
+      <div class="ba" id="homeBA">
+        <div class="before"><div class="pk9"></div></div>
+        <div class="after"><div class="pk9"></div></div>
+        <span class="btag l">Wishlist</span><span class="btag r">Owned</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare wishlist and owned cards">
+        <span class="handle"></span>
+      </div>
+      <p class="bcap"><span>Drag to fill the page</span><span>Origins legends</span></p>
+    </div>
+  </div></div>
+  <div class="hsec">
+    <h2 class="hh">Pick your game</h2>
+    <div class="acc">
+      <button data-a="homeGame" data-a1="riftbound" data-a2="deck">
+        <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f57c14381b126e9f5a7b5bc4913151cb24c14fc3-744x1039.png?accountingTag=RB&amp;w=600&amp;fm=webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <span class="lab"><b>Riftbound</b><span id="homeRbSub">Deck rules built in</span></span></button>
+      <button data-a="homeGame" data-a1="pokemon" data-a2="deck">
+        <img src="https://images.scrydex.com/pokemon/sv8-57/large" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <span class="lab"><b>Pokémon</b><span id="homePkSub">Every set, 60-card checks</span></span></button>
+      <button data-a="homeGame" data-a1="mlp" data-a2="collection">
+        <img src="/img/mlp/hy12/hy12-dzr-001.webp" alt="" loading="lazy" decoding="async">
+        <span class="lab"><b>My Little Pony</b><span id="homeLpSub">Moon Edition waves · collect only</span></span></button>
+    </div>
+  </div>
+  <div class="hsec hlast">
+    <div class="cta" id="homeCta">
+      <div>
+        <h2 class="hh">Your decks on every device</h2>
+        <p>Sign in with email or Google. Your binder and decks sync automatically.</p>
+        <button class="btn hpri ctaout" data-a="homeSignup">Create a free account</button>
+        <button class="btn hpri ctain" data-a="goView" data-a1="deck">Open your decks</button>
+      </div>
+      <canvas id="homeDither" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
 
 <div class="setbar" id="setBar" hidden>
   <span class="setlbl">Sets</span>
@@ -2185,7 +2308,20 @@ function adoptGame(){
       }
     }
     u.searchParams.delete("game"); u.searchParams.delete("set");
+    if(!u.hash) u.hash = "deckbuilder";
     history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }catch{}
+})();
+
+// Back from Google sign-in, return to the view it started from (the callback drops the hash).
+(() => {
+  try{
+    const u = new URL(location.href);
+    if(u.hash || !u.searchParams.has("neon_auth_session_verifier")) return;
+    const v = sessionStorage.getItem("ch.oauth-view");
+    sessionStorage.removeItem("ch.oauth-view");
+    if(v === "deckbuilder" || v === "collection")
+      history.replaceState(history.state, "", u.pathname + u.search + "#" + v);
   }catch{}
 })();
 
@@ -2201,6 +2337,7 @@ let SHARED = null, AUTH_KNOWN = false, SHARED_OPEN = false;
     const v = u.searchParams.get("deck");
     if(v === null) return;
     u.searchParams.delete("deck");
+    if(!u.hash) u.hash = "deckbuilder";
     history.replaceState(history.state, "", u.pathname + u.search + u.hash);
     const m = /^([a-z]+)\.([A-Za-z0-9_-]{1,12000})$/.exec(v);
     if(!m || !GAME_IDS.includes(m[1]) || GAMES[m[1]].collectOnly) return;
@@ -2822,7 +2959,7 @@ function paintGameButton(){
   document.getElementById("gameMark").textContent = GAME.mark;
   document.getElementById("gameLabel").textContent = GAME.label;
   document.getElementById("ctxLabel").textContent =
-    VIEW === "collection" ? "Collection" : "Deckbuilder";
+    VIEW === "collection" ? "Collection" : VIEW === "home" ? "Home" : "Deckbuilder";
 }
 
 document.getElementById("gameBtn").addEventListener("click", e => {
@@ -3305,10 +3442,17 @@ function scheduleColLoadRetry(){
   }, colBackoff = Math.min(colBackoff * 2, 60000));
 }
 
+// The bare address is the home page; #deckbuilder is the deckbuilder and #collection the
+// collection. Deck and set links arrive with #deckbuilder added (see the parameter readers).
 function applyHash(){
-  const v = location.hash === "#collection" ? "collection" : "deck";
+  const v = location.hash === "#collection" ? "collection"
+          : location.hash === "#deckbuilder" ? "deck" : "home";
+  const was = VIEW;
   VIEW = v;
   document.body.classList.toggle("view-collection", v === "collection");
+  document.body.classList.toggle("view-home", v === "home");
+  if(v === "home"){ renderHome(); window.homeInit?.(); }
+  if(was && was !== v) scrollTo(0, 0);
   document.querySelectorAll(".vtab").forEach(b => {
     b.classList.toggle("on", b.dataset.goview === v);
     b.setAttribute("aria-pressed", String(b.dataset.goview === v));
@@ -3321,9 +3465,23 @@ function applyHash(){
 }
 window.goView = v => {
   if(v === VIEW) return;
+  // #deckbuilder, not #deck: that would scroll to the deck panel (id="deck").
   if(v === "collection") location.hash = "collection";
+  else if(v === "deck") location.hash = "deckbuilder";
   else { history.pushState(null, "", location.pathname + location.search); applyHash(); }
 };
+// Set and game counts on the home page come from the games themselves.
+function renderHome(){
+  // Pokémon's set list arrives with its index, so before that it just says "every set".
+  const n = (id, unit = "sets") => GAMES[id].sets.length
+    ? `${GAMES[id].sets.length} ${unit}` : `every ${unit.slice(0, -1)}`;
+  document.getElementById("homeGames").innerHTML =
+    `<span><b>Riftbound</b> ${n("riftbound")}</span>` +
+    `<span><b>Pokémon</b> ${n("pokemon")}</span>` +
+    `<span><b>My Little Pony</b> ${n("mlp", "waves")}</span>`;
+  document.getElementById("homeRbSub").textContent = `${n("riftbound")} · deck rules built in`;
+  document.getElementById("homePkSub").textContent = `${n("pokemon")} · 60-card checks`;
+}
 window.addEventListener("hashchange", applyHash);
 
 function renderCollectionAll(){
@@ -4418,6 +4576,8 @@ const ACTIONS = {
   shareDeck:     () => shareDeck(),
   wipe:          () => wipe(),
   closeModal:    () => closeModal(),
+  homeGame:      (id, view) => { goView(view); if(id !== ACTIVE_GAME) switchGame(id); },
+  homeSignup:    () => window.openAuthModal("signup"),
   openFilters:   () => document.getElementById("filterModal").classList.add("open"),
   closeFilters:  () => closeFilters(),
   clearFilters:  () => { S.domainFilter = []; S.rarityFilter = []; S.limit = pageSize(); render(); },
@@ -4619,6 +4779,10 @@ document.getElementById("showLess").addEventListener("click", () => {
 });
 document.getElementById("modal").addEventListener("click", e => {
   if(e.target.id === "modal") closeModal();
+});
+document.getElementById("brandLink").addEventListener("click", e => {
+  if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); goView("home");
 });
 function closeFilters(){ document.getElementById("filterModal").classList.remove("open"); }
 document.getElementById("filterModal").addEventListener("click", e => {
@@ -4920,7 +5084,7 @@ const authEager = (() => {
 })();
 if(authEager) openAuthGate();
 else document.getElementById("acct").classList.add("known");
-window.openAuthModal = () => { authWanted = true; openAuthGate(); };
+window.openAuthModal = (v) => { authWanted = v || true; openAuthGate(); };
 document.getElementById("acct").addEventListener("click", e => {
   if(!window.authLoaded && e.target.closest('[data-auth="in"]')) window.openAuthModal();
 });
@@ -5370,6 +5534,7 @@ async function onClick(e){
   if(act === "google"){
     window.track?.("sign-in-google");
     mark();
+    try{ sessionStorage.setItem("ch.oauth-view", location.hash.slice(1)); }catch{}
     await run(() => api.google({
       provider: "google",
       callbackURL: location.href.split("#")[0],
@@ -5419,9 +5584,9 @@ function paintAccount(){
   }
 }
 
-window.openAuthModal = () => openAuth("signin");
+window.openAuthModal = (v) => openAuth(v === "signup" ? "signup" : "signin");
 window.authLoaded = true;
-if(window.authWanted?.()) openAuth("signin");
+if(window.authWanted?.()) openAuth(window.authWanted() === "signup" ? "signup" : "signin");
 
 $("acct").addEventListener("click", async e => {
   const a = e.target.closest("[data-auth]")?.dataset.auth;
