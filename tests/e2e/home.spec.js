@@ -147,3 +147,78 @@ test("closing the card close-up with Escape leaves no extra Back step", async ({
   await page.goBack();
   await expect(page.locator("#home")).toBeVisible();
 });
+
+test("Forward after Back opens the same card close-up again", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Start a deck" }).click();
+  const tile = page.locator("#results .tile [data-a=openCard]").first();
+  const id = await tile.getAttribute("data-a1");
+  await tile.click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await page.goForward();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  expect(await page.locator("#modal").getAttribute("data-card")).toBe(id);
+  // One Back closes it again, and the next goes home: no dead steps.
+  await page.goBack();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#home")).toBeVisible();
+});
+
+test("a reload with the card close-up open keeps it open, and Back still closes it", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Start a deck" }).click();
+  await page.locator("#results .tile [data-a=openCard]").first().click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.reload();
+  await ready(page);
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await expect(page).toHaveURL(/#deckbuilder$/);
+  await page.goBack();
+  await expect(page.locator("#home")).toBeVisible();
+});
+
+test("closing and quickly opening another card leaves one history entry", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Start a deck" }).click();
+  const tiles = page.locator("#results .tile [data-a=openCard]");
+  await tiles.first().click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  const len = await page.evaluate(() => history.length);
+  // Close and reopen in the same task, before the Back from closing has landed.
+  await page.evaluate(() => {
+    closeModal();
+    document.querySelectorAll("#results .tile [data-a=openCard]")[1].click();
+  });
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  await page.waitForTimeout(300);
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  expect(await page.evaluate(() => history.length)).toBe(len);
+  await page.goBack();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await page.goBack();
+  await expect(page.locator("#home")).toBeVisible();
+});
+
+test("an address rewritten while the close-up is open is kept after closing", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Start a deck" }).click();
+  await page.locator("#results .tile [data-a=openCard]").first().click();
+  await expect(page.locator("#modal")).toHaveClass(/open/);
+  // What the sign-in return does: tidy the address in place.
+  await page.evaluate(() => history.replaceState(history.state, "", "/?tidy=1#deckbuilder"));
+  await page.locator("#modalBox .btn", { hasText: "Close" }).click();
+  await expect(page.locator("#modal")).not.toHaveClass(/open/);
+  await expect(page).toHaveURL(/\?tidy=1#deckbuilder$/);
+  // No dead step: the next Back leaves the deckbuilder entry for the home entry.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+});
