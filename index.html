@@ -1225,6 +1225,8 @@ body.view-home{padding-bottom:0 !important}
 .cta .hh{color:#fff}
 .cta p{color:#DFE5FF; max-width:40ch; font-size:16px; line-height:1.55; margin:14px 0 22px}
 .cta canvas{width:100%; height:clamp(220px,26vw,320px); color:#FFCC2E; display:block}
+/* Holding a finger on the burst (phones) shouldn't select the box's text or open the iOS callout. */
+.cta{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent}
 .ctain{display:none}
 body:has(.acct .me) .ctain{display:inline-flex}
 body:has(.acct .me) .ctaout{display:none}
