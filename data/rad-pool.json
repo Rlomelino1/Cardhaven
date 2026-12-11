@@ -8,7 +8,7 @@
     "supertype": null,
     "rarity": "Common",
     "domains": [
-      "Chaos"
+      "Fury"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -260,7 +260,7 @@
     "supertype": null,
     "rarity": "Common",
     "domains": [
-      "Chaos"
+      "Fury"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -592,7 +592,7 @@
     "supertype": null,
     "rarity": "Uncommon",
     "domains": [
-      "Chaos"
+      "Fury"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -602,7 +602,7 @@
     "alternateArt": false,
     "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/11e2ddea70ec4dd8e562681a1ab1dfbc2b2dca0f-744x1039.png?accountingTag=RB",
     "artist": "Kudos Productions",
-    "text": "When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.):rb_energy_2::rb_rune_chaos:, :rb_exhaust:: Kill this."
+    "text": "When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.):rb_energy_2::rb_rune_fury:, :rb_exhaust:: Kill this."
   },
   {
     "name": "Lost to the Sands",
@@ -676,7 +676,7 @@
     "supertype": null,
     "rarity": "Rare",
     "domains": [
-      "Mind"
+      "Fury"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -697,7 +697,7 @@
     "supertype": null,
     "rarity": "Rare",
     "domains": [
-      "Chaos"
+      "Fury"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -905,7 +905,7 @@
     "supertype": null,
     "rarity": "Common",
     "domains": [
-      "Chaos"
+      "Calm"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -1905,7 +1905,7 @@
     "supertype": null,
     "rarity": "Epic",
     "domains": [
-      "Fury"
+      "Mind"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2052,7 +2052,7 @@
     "supertype": null,
     "rarity": "Common",
     "domains": [
-      "Calm"
+      "Body"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2220,7 +2220,7 @@
     "supertype": null,
     "rarity": "Uncommon",
     "domains": [
-      "Fury"
+      "Body"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2535,7 +2535,7 @@
     "supertype": null,
     "rarity": "Common",
     "domains": [
-      "Fury"
+      "Chaos"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2724,7 +2724,7 @@
     "supertype": null,
     "rarity": "Uncommon",
     "domains": [
-      "Fury"
+      "Chaos"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2806,7 +2806,7 @@
     "supertype": null,
     "rarity": "Uncommon",
     "domains": [
-      "Body"
+      "Chaos"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2848,7 +2848,7 @@
     "supertype": null,
     "rarity": "Rare",
     "domains": [
-      "Fury"
+      "Chaos"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -2932,7 +2932,7 @@
     "supertype": null,
     "rarity": "Rare",
     "domains": [
-      "Fury"
+      "Chaos"
     ],
     "set": "RAD",
     "setName": "Radiance",
@@ -3316,7 +3316,7 @@
     "alternateArt": false,
     "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/18aa7cab082fd0e293260bcf480a1a76d12b64d9-744x1039.png?accountingTag=RB",
     "artist": "Kudos Productions",
-    "text": "[Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.)Play two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead.disa"
+    "text": "[Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.)Play two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead."
   },
   {
     "name": "Steadfast Outrider",
@@ -4599,7 +4599,7 @@
     "riftboundId": "rad-184-167",
     "signature": false,
     "alternateArt": false,
-    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a6d9ad1a2a165e5e6b5cb1e7d8133e544cf9b0b1-1039x744.png?accountingTag=RB",
+    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/799fb79aa116d0430c5268409766205091275dd0-744x1039.png?accountingTag=RB",
     "artist": "Fish Art Studio",
     "text": "Champion units here have +1 :rb_might:."
   }
