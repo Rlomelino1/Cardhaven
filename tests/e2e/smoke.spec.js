@@ -26,6 +26,7 @@ test.describe("boot and browse", () => {
   test("a domain filter changes the result count", async ({ page }) => {
     await openApp(page);
     const before = await page.evaluate(() => Number(document.getElementById("resultCount").textContent.match(/\d+/)[0]));
+    await page.click("#filterBtn");
     await page.locator("#domainRow .chip", { hasText: "Fury" }).click();
     const after = await page.evaluate(() => Number(document.getElementById("resultCount").textContent.match(/\d+/)[0]));
     expect(after).toBeLessThan(before);
@@ -221,11 +222,14 @@ test.describe("themes", () => {
     await openApp(page);
     await page.evaluate(() => { S.rarityFilter = ["Showcase"]; render(); });
     await expect(page.locator("#results .variant").first()).toBeVisible();
-    const midnight = await ink(page, "#results .variant");
-    await page.click("#themeBtn");
+    // Paper is the default; the button switches to Midnight.
     expect(await page.evaluate(() =>
       document.documentElement.classList.contains("paper"))).toBe(true);
     const paper = await ink(page, "#results .variant");
+    await page.click("#themeBtn");
+    expect(await page.evaluate(() =>
+      document.documentElement.classList.contains("paper"))).toBe(false);
+    const midnight = await ink(page, "#results .variant");
     expect(paper).toBe(midnight);
     expect(relLum(paper)).toBeGreaterThan(0.5);
   });

@@ -777,12 +777,20 @@ test.describe("filter bar layout", () => {
     };
   }, [a, b]);
 
-  test("both type axes share one line in the deck browser", async ({ page }) => {
+  test("the deck browser shows supertypes on one line, energy types in Filters", async ({ page }) => {
     await openPokemon(page);
-    const r = await chipLines(page, "#domainRow", "#typeRow");
-    expect(r.chips).toBe(14);
-    expect(r.rows).toBe(1);
+    const r = await chipLines(page, "#typeRow", "#typeRow");
+    expect(r.chips).toBe(3);
     expect(r.lines).toBe(1);
+    await expect(page.locator("#domainRow")).toBeHidden();
+    await page.click("#filterBtn");
+    await expect(page.locator("#domainLbl")).toHaveText("Energy type");
+    const sheet = await chipLines(page, "#domainRow", "#domainRow");
+    expect(sheet.chips).toBe(11);
+    await page.locator("#domainRow .chip").first().click();
+    await expect(page.locator("#filterN")).toHaveText("1");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#filterModal")).not.toHaveClass(/open/);
   });
 
   test("both type axes share one line in the collection, count still at the end",

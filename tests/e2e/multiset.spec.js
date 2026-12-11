@@ -38,7 +38,7 @@ test.describe("merged pool", () => {
 
   test("a set that fails to load fails the whole load, naming the set", async ({ page }) => {
     await page.route("**/data/sfd-pool.json", route => route.fulfill({ status: 503, body: "nope" }));
-    await page.goto("/");
+    await page.goto("/#deckbuilder");
     await expect(page.locator("#onboardMsg")).toContainText("Spiritforged");
     await expect(page.locator("#onboardRetry")).toBeVisible();
     expect(await page.evaluate(() => S.pool.length)).toBe(0);

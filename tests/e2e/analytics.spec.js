@@ -117,12 +117,12 @@ test.describe("the privacy page", () => {
     expect(violations).toEqual([]);
   });
 
-  test("it follows the Paper theme the app saved", async ({ page }) => {
+  test("it follows the theme the app saved, Paper by default", async ({ page }) => {
     await page.goto("/privacy.html");
-    await expect(page.locator("html")).not.toHaveClass(/paper/);
-    await page.evaluate(() => localStorage.setItem("rb.theme", "paper"));
-    await page.reload();
     await expect(page.locator("html")).toHaveClass(/paper/);
+    await page.evaluate(() => localStorage.setItem("rb.theme", "midnight"));
+    await page.reload();
+    await expect(page.locator("html")).not.toHaveClass(/paper/);
   });
 
   test("the sitemap lists it", async ({ page }) => {

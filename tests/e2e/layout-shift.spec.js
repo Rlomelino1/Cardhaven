@@ -45,7 +45,7 @@ test("the set bar is already drawn, without counts, while the cards load", async
   let release;
   const held = new Promise(r => { release = r; });
   await page.route(/\/data\/.*\.json/, async route => { await held; await route.continue(); });
-  await page.goto("/");
+  await page.goto("/#deckbuilder");
   await expect(page.locator("#setBar")).toBeVisible();
   await expect(page.locator("#setScopeCount")).toHaveText("Loading the cards in scope…");
   await expect(page.locator("#setChips .setchip").first()).toHaveText("All sets");

@@ -92,27 +92,29 @@ const GAMES = [
 // ---- page chrome, shared with privacy.html's look ----
 
 const THEME = `
-try{ if(localStorage.getItem("rb.theme")==="paper")
-  document.documentElement.classList.add("paper"); }catch(e){}
+try{ if(localStorage.getItem("rb.theme")!=="midnight")
+  document.documentElement.classList.add("paper"); }catch(e){
+  document.documentElement.classList.add("paper"); }
 `;
 const sha = (s) => "'sha256-" + createHash("sha256").update(s, "utf8").digest("base64") + "'";
 // The card image hosts are the app's own, so a host added there reaches these pages too.
 const IMG_HOSTS = (/img-src ([^;]*)/.exec(html)?.[1] ?? "").split(/\s+/)
   .filter((h) => h.startsWith("https://")).join(" ");
 const CSP = `default-src 'none'; script-src ${sha(THEME)}; style-src 'unsafe-inline'; ` +
-  `img-src 'self' ${IMG_HOSTS}; base-uri 'none'; object-src 'none'; form-action 'none'`;
+  `img-src 'self' ${IMG_HOSTS}; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'`;
 
 const STYLE = `
 :root{
-  --ink:#141024; --panel:#1F1936; --edge:#312A4C;
-  --text:#EAE7F4; --text2:#C9C2DA; --mute:#948CAB;
-  --brass:#C9A227; --teal:#3FA7A0; --go-fg:#141024;
+  --ink:#0B1029; --panel:#121A44; --edge:#273066;
+  --text:#EEF0FB; --text2:#C9CDE6; --mute:#A7ACC9;
+  --brass:#FFCC2E; --teal:#5FD39A; --go-fg:#16151D;
 }
 :root.paper{
-  --ink:#F2EDE3; --panel:#FBF8F1; --edge:#DCD5C5;
-  --text:#211D15; --text2:#3D372B; --mute:#867D69;
-  --brass:#8C6D1F; --teal:#2E7D77; --go-fg:#F2EDE3;
+  --ink:#FFFFFF; --panel:#F4F6FB; --edge:#E1E4EE;
+  --text:#16151D; --text2:#33354A; --mute:#585A6B;
+  --brass:#1F3FD1; --teal:#1D7A46; --go-fg:#FFFFFF;
 }
+@font-face{font-family:Rubik; src:url(/fonts/rubik.woff2) format("woff2"); font-weight:300 900; font-display:optional}
 *{box-sizing:border-box}
 body{margin:0; background:var(--ink); color:var(--text2); padding:22px 18px 48px;
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55}
@@ -121,13 +123,13 @@ main{max-width:1100px; margin:0 auto}
 .top{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
   flex-wrap:wrap; background:var(--panel); border:1px solid var(--edge);
   border-radius:4px; padding:10px 14px; margin-bottom:22px}
-.wordmark{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+.wordmark{font-family:Rubik,ui-sans-serif,system-ui,sans-serif;
   font-size:21px; font-weight:700; color:var(--text); text-decoration:none}
 a{color:var(--brass)}
 a:hover{color:var(--text)}
 .crumbs{margin:0 0 6px; font-size:13px; color:var(--mute)}
 .crumbs a{color:var(--mute)}
-h1{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+h1{font-family:Rubik,ui-sans-serif,system-ui,sans-serif;
   color:var(--text); font-size:30px; line-height:1.2; margin:0 0 6px}
 h2{color:var(--text); font-size:20px; margin:34px 0 8px}
 h3{color:var(--text); font-size:15px; margin:20px 0 6px}
@@ -153,6 +155,29 @@ p{font-size:15px; max-width:68ch}
 .pn{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px;
   font-size:14px}
 footer{margin-top:40px; font-size:12px; color:var(--mute); max-width:68ch}
+
+/* Binder look, shared with the app */
+:root{--tab-on:#1B2560}
+:root.paper{--tab-on:#E9EDFF}
+.sh{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin:-22px -18px 28px;
+  padding:10px 18px; min-height:66px; border-bottom:1px solid var(--edge); background:var(--ink)}
+.sh .brand{display:flex; align-items:center; gap:10px; margin-right:8px; color:var(--text);
+  font:700 20px/1 Rubik,ui-sans-serif,system-ui,sans-serif; letter-spacing:-.02em; text-decoration:none}
+.sh .logo{width:30px; height:30px; border-radius:8px; background:#1F3FD1; display:grid; place-items:center; flex:none}
+.sh .logo::before{content:""; width:11px; height:15px; border:2.5px solid #fff; border-radius:3px}
+.sh nav{display:flex; gap:2px; flex-wrap:wrap}
+.sh nav a{display:flex; align-items:center; min-height:44px; padding:0 14px; border-radius:12px;
+  color:var(--mute); font-weight:500; text-decoration:none}
+.sh nav a:hover{color:var(--text)}
+.sh nav a[aria-current]{background:var(--tab-on); color:var(--brass); font-weight:600}
+h1{letter-spacing:-.02em}
+.eyebrow{font-family:inherit; font-size:13px; letter-spacing:0; text-transform:none; color:var(--mute)}
+.short{border:0; border-radius:16px; padding:14px 18px}
+.go{border-radius:12px; min-height:44px; padding:12px 18px}
+.cards li{border:0; border-radius:14px; padding:10px}
+.cards img{border-radius:7px}
+.cards .no{font-family:inherit; font-size:12px}
+@media (max-width:640px){ .sh{margin:-22px -18px 20px} .sh nav a{padding:0 10px} }
 `;
 
 const page = ({ path, title, description, body, ogImage }) => `<!DOCTYPE html>
@@ -179,10 +204,10 @@ const page = ({ path, title, description, body, ogImage }) => `<!DOCTYPE html>
 </head>
 <body>
 <main>
-  <div class="top">
-    <a class="wordmark" href="/">Card Haven</a>
-    <a href="/sets/">All card sets</a>
-  </div>
+  <header class="sh">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>Card Haven</a>
+    <nav aria-label="Site"><a href="/#deckbuilder">Deckbuilder</a><a href="/#collection">Collection</a><a href="/sets/" aria-current="page">Set lists</a></nav>
+  </header>
 ${body}
 </main>
 </body>
